@@ -56,7 +56,7 @@ function experience ()
                           Full Stack Web Developer Digitaliz
                         </h5>
                         <p className="font-lights text-base mb-3">
-                          Yayasan Hasnur Centre (Jan 2022 - Sekarang)
+                          Yayasan Hasnur Centre (Jan 2022 - Agustus 2025)
                         </p>
                         <div className="badge badge-neutral m-1">Laravel</div>
                         <div className="badge badge-neutral m-1">Codeigniter 3</div>
