@@ -6,6 +6,8 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
+import BackgroundCanvas from './components/BackgroundCanvas';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => {
@@ -27,9 +29,10 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0d14] text-slate-800 dark:text-slate-200 transition-colors duration-300">
+    <div className="relative min-h-screen bg-slate-50 dark:bg-[#0a0d14] text-slate-800 dark:text-slate-200 transition-colors duration-300">
+      <BackgroundCanvas darkMode={darkMode} />
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <Skills />
         <Projects />
@@ -37,6 +40,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }
