@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Copy, Check, Linkedin, Github, MessageSquare, ExternalLink, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, Github, MapPin, Copy, Check, ExternalLink, Send, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Contact() {
@@ -9,206 +9,163 @@ export default function Contact() {
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.socials.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   return (
-    <section id="contact" className="relative isolate-section py-24 border-t border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50/80 dark:bg-[#0a0d14]">
-      {/* Subtle & Soft Background Crosshair Pattern */}
-      <div className="absolute inset-0 bg-crosshair-pattern mask-radial-fade opacity-40 pointer-events-none z-0" />
+    <section id="contact" className="relative isolate-section py-24 bg-slate-50 dark:bg-[#0a0d14] border-b border-slate-200 dark:border-slate-800 overflow-hidden">
+      {/* Background Crosshair Grid Pattern Layer */}
+      <div className="absolute inset-0 bg-crosshair-pattern mask-radial-fade opacity-30 pointer-events-none z-0" />
 
-      {/* Radiant Ambient Glow */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-sky-500/10 dark:bg-sky-500/15 blur-[140px] rounded-full pointer-events-none z-0" />
+      {/* Radiant Ambient Glow Orb */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-sky-500/10 dark:bg-sky-500/15 blur-[120px] rounded-full pointer-events-none z-0" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Toast Notification for 1-Click Email Copy */}
+      <AnimatePresence>
+        {copied && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.9 }}
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs shadow-2xl flex items-center gap-2 border border-emerald-400/40 backdrop-blur-md"
+          >
+            <Check className="w-4 h-4" />
+            <span>Alamat email berhasil disalin ke clipboard!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main Content Container */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 backdrop-blur-md shadow-sm">
-            <MessageSquare className="w-4 h-4" />
+            <Send className="w-4 h-4" />
             <span>Hubungi Saya</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Mari Berkolaborasi
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-medium">
-            Apakah Anda memiliki tawaran pekerjaan, proyek menarik, atau sekadar ingin berdiskusi? Silakan hubungi saya melalui kanal langsung di bawah ini.
+            Apakah Anda memiliki proyek menarik, penawaran posisi, atau ingin berdiskusi seputar pengembangan web?
           </p>
         </div>
 
-        {/* 2x2 Clean Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Balanced 3-Column Direct Contact Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          {/* Card 1: Direct Email */}
+          {/* Card 1: Direct Email Card with 1-Click Copy & Direct Mailto */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-6"
+            whileHover={{ y: -4 }}
+            className="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-300 flex flex-col justify-between space-y-5"
           >
-            <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20">
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Mail className="w-6 h-6" />
               </div>
-              
-              {/* Copy Email Button */}
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Email Langsung
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Kirim pesan langsung ke inbox email saya
+                </p>
+              </div>
+              <p className="text-xs font-bold text-sky-600 dark:text-sky-400 truncate">
+                {personalInfo.socials.email}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
               >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Tersalin!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Salin Email</span>
-                  </>
-                )}
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? 'Tersalin!' : 'Salin Email'}</span>
               </button>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Email Direct</p>
-              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white break-all">
-                {personalInfo.socials.email}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Kirim pesan langsung via aplikasi mail Anda
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
               <a
                 href={`mailto:${personalInfo.socials.email}`}
-                className="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
+                className="p-2.5 rounded-xl bg-sky-500 text-white hover:bg-sky-600 transition-colors shadow-sm"
+                aria-label="Kirim Email"
               >
-                <span>Kirim Email Sekarang</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </motion.div>
 
-          {/* Card 2: LinkedIn */}
+          {/* LinkedIn card commented out per user request
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-lg hover:border-sky-500/40 dark:hover:border-sky-500/40 transition-all duration-200 flex flex-col justify-between space-y-6 group"
+            whileHover={{ y: -4 }}
+            className="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-300 flex flex-col justify-between space-y-5"
           >
-            <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20 group-hover:scale-110 transition-transform">
-                <Linkedin className="w-6 h-6" />
-              </div>
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
-                Profesional
-              </span>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">LinkedIn</p>
-              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                Ardi Rizqiansyah
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Koneksi jejaring profesional & riwayat karir
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-              <a
-                href={personalInfo.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
-              >
-                <span>Kunjungi Profil LinkedIn</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            ...
           </motion.div>
+          */}
 
-          {/* Card 3: GitHub */}
+          {/* Card 2: GitHub Profile */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-6 group"
+            whileHover={{ y: -4 }}
+            className="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-300 flex flex-col justify-between space-y-5"
           >
-            <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center border border-slate-200 dark:border-slate-700 group-hover:scale-110 transition-transform">
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Github className="w-6 h-6" />
               </div>
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                Kode Sumber
-              </span>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">GitHub Repositori</p>
-              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                @ArdiRizqiansyah
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Eksplorasi repositori proyek & kontribusi open-source
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  GitHub Repository
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Lihat *source code* proyek dan kontribusi saya
+                </p>
+              </div>
+              <p className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">
+                github.com/ArdiRizqiansyah
               </p>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
               <a
                 href={personalInfo.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold hover:bg-slate-800 transition-colors shadow-sm"
               >
-                <span>Lihat Repositori GitHub</span>
+                <span>Buka GitHub</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>
 
-          {/* Card 4: Location & Responsiveness */}
+          {/* Card 3: Location & Availability Info */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-6"
+            whileHover={{ y: -4 }}
+            className="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-300 flex flex-col justify-between space-y-5"
           >
-            <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
-                <Clock className="w-6 h-6" />
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <MapPin className="w-6 h-6" />
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Lokasi & Ketersediaan
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Terbuka untuk pekerjaan Remote & On-site
+                </p>
+              </div>
+              <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Respons Cepat</span>
-              </span>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Lokasi & Ketersediaan</p>
-              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-sky-500" />
-                <span>{personalInfo.location}</span>
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Terbuka untuk posisi Full-time, Contract, maupun Freelance
+                <span>{personalInfo.location} • {personalInfo.status}</span>
               </p>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-              <a
-                href={`mailto:${personalInfo.socials.email}?subject=Diskusi%20Proyek`}
-                className="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
-              >
-                <span>Mulai Diskusi Proyek</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-center text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Waktu Respon: &lt; 24 Jam
+              </div>
             </div>
           </motion.div>
 

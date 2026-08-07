@@ -35,9 +35,9 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-6 right-6 z-50 p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 border-2 border-sky-500/40 dark:border-sky-500/40 shadow-xl hover:shadow-2xl hover:bg-sky-500 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white backdrop-blur-md transition-all group"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 p-3 sm:p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 border-2 border-sky-500/40 dark:border-sky-500/40 shadow-xl hover:shadow-2xl hover:bg-sky-500 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white backdrop-blur-md transition-all group"
         >
-          <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
+          <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5 group-hover:-translate-y-0.5 transition-transform" />
         </motion.button>
       )}
     </AnimatePresence>

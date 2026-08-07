@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, ArrowRight, Github, Linkedin, Mail, MapPin, Briefcase, Terminal, Sparkles } from 'lucide-react';
+import { ArrowRight, Github, Mail, MapPin, Briefcase, Terminal, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import TerminalBox from './TerminalBox';
 
@@ -22,19 +22,19 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="relative isolate-section pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0d14]">
+    <section id="hero" className="relative isolate-section pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0d14]">
       
       {/* Background Crosshair Grid Pattern Layer */}
       <div className="absolute inset-0 bg-crosshair-pattern mask-radial-fade opacity-40 pointer-events-none z-0" />
 
-      {/* Radiant Ambient Glow Orbs */}
+      {/* Radiant Ambient Glow Orb */}
       <motion.div
         animate={{
           scale: [1, 1.15, 1],
           opacity: [0.15, 0.25, 0.15],
         }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-sky-400/20 dark:bg-sky-500/25 blur-[130px] rounded-full pointer-events-none z-0"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] h-[300px] sm:h-[400px] bg-sky-400/20 dark:bg-sky-500/25 blur-[130px] rounded-full pointer-events-none z-0"
       />
 
       {/* Main Content Container */}
@@ -58,17 +58,17 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* Left Text Column */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-6 flex flex-col space-y-6"
+            className="lg:col-span-6 flex flex-col space-y-5 sm:space-y-6"
           >
             {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 w-fit backdrop-blur-md shadow-sm">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 w-fit backdrop-blur-md shadow-sm">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
@@ -77,17 +77,17 @@ export default function Hero() {
             </div>
 
             {/* Title & Role Switcher */}
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <p className="text-xs uppercase tracking-widest font-extrabold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Halo 👋, Saya</span>
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
                 {personalInfo.name}
               </h1>
               
               {/* Dynamic Role Cycling Animation */}
-              <div className="h-9 sm:h-10 flex items-center">
+              <div className="h-8 sm:h-10 flex items-center">
                 <AnimatePresence mode="wait">
                   <motion.h2
                     key={roles[roleIndex]}
@@ -95,7 +95,7 @@ export default function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
                     transition={{ duration: 0.3 }}
-                    className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent"
+                    className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent"
                   >
                     {roles[roleIndex]}
                   </motion.h2>
@@ -104,46 +104,48 @@ export default function Hero() {
             </div>
 
             {/* Bio Paragraph */}
-            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
               {personalInfo.bio}
             </p>
 
             {/* Quick Stat Badges */}
-            <div className="flex flex-wrap gap-3 pt-1">
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm">
-                <Briefcase className="w-4 h-4 text-sky-500" />
+            <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
+              <div className="flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm">
+                <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500" />
                 <span>Pengalaman {personalInfo.experienceYears}+ Tahun</span>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm">
-                <MapPin className="w-4 h-4 text-sky-500" />
+              <div className="flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500" />
                 <span>{personalInfo.location}</span>
               </div>
             </div>
 
             {/* Call to Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
               <a
                 href="#projects"
-                className="relative group overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-sky-500 dark:hover:bg-sky-600 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                className="relative group overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-sky-500 dark:hover:bg-sky-600 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 w-full sm:w-auto"
               >
                 <div className="absolute inset-0 w-1/2 bg-white/20 skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000" />
                 <span>Lihat Proyek Saya</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
+              {/* Unduh CV button commented out per user request
               <a
                 href={personalInfo.cvLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all shadow-sm hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all shadow-sm hover:-translate-y-0.5 w-full sm:w-auto"
               >
                 <FileText className="w-4 h-4 text-slate-500" />
                 <span>Unduh CV</span>
               </a>
+              */}
             </div>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+            {/* Social Icons (LinkedIn commented out) */}
+            <div className="flex items-center gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
               <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Hubungi:</span>
               <div className="flex items-center gap-3">
                 <a
@@ -154,15 +156,6 @@ export default function Hero() {
                   className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href={personalInfo.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn Profile"
-                  className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <Linkedin className="w-5 h-5" />
                 </a>
                 <a
                   href={`mailto:${personalInfo.socials.email}`}
@@ -180,23 +173,23 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-6 flex flex-col space-y-4"
+            className="lg:col-span-6 flex flex-col space-y-4 w-full overflow-hidden"
           >
             {/* Interactive Live Code Sandbox IDE Box */}
             <TerminalBox />
 
             {/* Developer Profile Banner Card */}
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex items-center gap-4">
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex items-center gap-3 sm:gap-4">
               <img
                 src={personalInfo.photo}
                 alt={personalInfo.name}
-                className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
+                className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                   {personalInfo.name}
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
                   Fullstack Web Developer (Laravel & React.js)
                 </p>
               </div>

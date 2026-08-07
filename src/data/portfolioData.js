@@ -30,6 +30,8 @@ export const skills = [
   { name: "Laravel", category: "Backend", tagline: "MVC Architecture & RESTful APIs", color: "#FF2D20", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" },
   { name: "PHP", category: "Backend", tagline: "OOP Backend & Core Engine", color: "#777BB4", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" },
   { name: "CodeIgniter 3", category: "Backend", tagline: "Lightweight MVC PHP Framework", color: "#EF4223", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" },
+  { name: "Payment Gateway", category: "Backend", tagline: "Midtrans, Xendit & E-Wallet API", color: "#10B981", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openapi/openapi-original.svg" },
+  { name: "RESTful API", category: "Backend", tagline: "JSON Endpoints & Integration", color: "#0284C7", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
 
   // Database & DevOps
   { name: "MySQL", category: "Database & Tools", tagline: "Relational Database & Queries", color: "#4479A1", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
@@ -38,12 +40,25 @@ export const skills = [
   { name: "Git", category: "Database & Tools", tagline: "Version Control & Workflows", color: "#F05032", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg" },
   { name: "GitHub", category: "Database & Tools", tagline: "Code Hosting & Collaboration", color: "#181717", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
   { name: "VS Code", category: "Database & Tools", tagline: "IDE & Development Workspace", color: "#007ACC", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
-  { name: "FileZilla", category: "Database & Tools", tagline: "FTP & Server Deployment", color: "#BF0000", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/filezilla/filezilla-plain.svg" },
 ];
 
 export const experiences = [
   {
     id: 1,
+    role: "Freelance Full Stack Programmer",
+    company: "Spinotek",
+    period: "Sep 2025 - Sekarang",
+    description: "Merancang dan merintis arsitektur sistem informasi web kustom, sistem manajemen enterprise, serta integrasi RESTful API berkinerja tinggi untuk berbagai kebutuhan klien.",
+    technologies: ["Laravel", "React.js", "Tailwind CSS", "MySQL", "RESTful API", "Git"],
+    logo: "/experience/spinotek.png",
+    highlights: [
+      "Mengembangkan modul aplikasi web kustom skala enterprise berbasis Laravel & React.js.",
+      "Merancang integrasi RESTful API dan arsitektur basis data MySQL yang aman & efisien.",
+      "Mengelola pemeliharaan sistem, pengujian fitur, serta optimasi performa sistem web."
+    ]
+  },
+  {
+    id: 2,
     role: "Full Stack Web Developer",
     company: "Digitaliz (Yayasan Hasnur Centre)",
     period: "Jan 2022 - Agu 2025",
@@ -57,7 +72,7 @@ export const experiences = [
     ]
   },
   {
-    id: 2,
+    id: 3,
     role: "Magang Programmer MSIB Kemendikbud RISTEK",
     company: "Yayasan Hasnur Centre",
     period: "Agu 2021 - Des 2021",
@@ -72,6 +87,36 @@ export const experiences = [
 ];
 
 export const projects = [
+  {
+    id: 15,
+    title: "MiniKasir (UMKM POS & Struk Digital)",
+    category: "Web Application",
+    image: "/projects/minikasir.png",
+    technologies: ["React.js", "Tailwind CSS", "JavaScript", "Thermal Struk Print"],
+    link: "https://minikasir.spinotek.com/",
+    featured: true,
+    description: "Aplikasi kasir digital berbasis React.js untuk UMKM. Membantu pencatatan inventaris produk, kelola transaksi arus kas outlet, grafik tren pendapatan, hingga cetak struk belanja secara langsung."
+  },
+  {
+    id: 14,
+    title: "Spinofy (POS & Cafe Ordering System)",
+    category: "Web Application",
+    image: "/projects/spinofy.png",
+    technologies: ["Laravel", "React.js", "Tailwind CSS", "MySQL", "RESTful API"],
+    link: "https://spinofy.id/",
+    featured: true,
+    description: "Sistem Kasir POS (Point of Sale) & Platform Pemesanan Digital Cafe/Resto berbasis web & mobile. Mencakup manajemen katalog menu, voucher loyalti, transaksi pesanan, dan laporan penjualan real-time."
+  },
+  {
+    id: 13,
+    title: "Board Spinotek (Kanban Task Management)",
+    category: "Web Application",
+    image: "/projects/spinotek_board.png",
+    technologies: ["React.js", "Tailwind CSS", "JavaScript", "Drag & Drop"],
+    link: "https://board.spinotek.com/",
+    featured: true,
+    description: "Platform Kanban Board interaktif berbasis React.js untuk pengorganisasian tugas, perencanaan strategis, serta penelusuran status alur kerja proyek secara real-time."
+  },
   {
     id: 1,
     title: "Guru Inovatif",

@@ -111,6 +111,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {darkMode ? <Sun className="w-4.5 h-4.5 text-amber-400" /> : <Moon className="w-4.5 h-4.5 text-slate-700" />}
           </button>
 
+          {/* Download CV button commented out per user request
           <a
             href="/resume.pdf"
             target="_blank"
@@ -119,6 +120,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
           >
             <span>Download CV</span>
           </a>
+          */}
 
           {/* Mobile Menu Toggle */}
           <button
@@ -151,16 +153,6 @@ export default function Navbar({ darkMode, setDarkMode }) {
                   {link.name}
                 </a>
               ))}
-              <div className="pt-2">
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full justify-center flex items-center gap-2 px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-sky-600 to-indigo-600 rounded-xl"
-                >
-                  Download CV
-                </a>
-              </div>
             </div>
           </motion.div>
         )}

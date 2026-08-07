@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Copy, Check, Play, Code, FileCode, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Copy, Check, Play, Code, FileCode, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function TerminalBox() {
@@ -22,7 +22,7 @@ export default function TerminalBox() {
   location: "${personalInfo.location}",
   status: "${personalInfo.status}",
   specialties: [
-    "PHP / Laravel 11",
+    "PHP / Laravel",
     "JavaScript / React.js",
     "Relational Database (MySQL)",
     "API & Microservices Architecture"
@@ -33,7 +33,7 @@ console.log("Welcome to Ardi's Portfolio!");`,
     'Stack.json': `{
   "core_stack": ["Laravel", "React.js", "MySQL"],
   "frontend": ["Tailwind CSS", "Bootstrap", "JavaScript ES6+"],
-  "backend": ["PHP 8.x", "Laravel", "CodeIgniter 3"],
+  "backend": ["PHP", "Laravel", "CodeIgniter 3"],
   "tools": ["Docker", "Git", "GitHub", "VS Code"]
 }`,
   };
