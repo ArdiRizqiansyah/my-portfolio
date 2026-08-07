@@ -5,12 +5,15 @@ import { experiences } from '../data/portfolioData';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 bg-slate-100/50 dark:bg-slate-900/30 border-y border-slate-200/60 dark:border-slate-800/80">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="relative py-24 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 overflow-hidden">
+      {/* Background Dot Pattern */}
+      <div className="absolute inset-0 bg-dot-pattern opacity-60 pointer-events-none -z-10" />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 backdrop-blur-sm">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Pengalaman Kerja</span>
           </div>
@@ -23,9 +26,8 @@ export default function Experience() {
         </div>
 
         {/* Timeline List */}
-        <div className="relative space-y-8 before:absolute before:inset-0 before:left-5 sm:before:left-1/2 before:-translate-x-px before:h-full before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+        <div className="relative space-y-8 before:absolute before:inset-0 before:left-5 sm:before:left-1/2 before:-translate-x-px before:h-full before:w-0.5 before:bg-slate-300 dark:before:bg-slate-700/60">
           {experiences.map((item, index) => {
-            const isEven = index % 2 === 0;
             return (
               <motion.div
                 key={item.id}
@@ -36,7 +38,7 @@ export default function Experience() {
                 className={`relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group`}
               >
                 {/* Timeline Icon Node */}
-                <div className="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border-4 border-slate-100 dark:border-[#0a0d14] bg-white dark:bg-slate-900 shadow-md flex items-center justify-center overflow-hidden z-10">
+                <div className="absolute left-5 sm:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border-4 border-slate-100 dark:border-[#0a0d14] bg-white dark:bg-slate-900 shadow-md flex items-center justify-center overflow-hidden z-10 group-hover:scale-110 transition-transform">
                   <img
                     src={item.logo}
                     alt={item.company}
@@ -49,7 +51,7 @@ export default function Experience() {
                 </div>
 
                 {/* Experience Card */}
-                <div className="w-[calc(100%-3.5rem)] sm:w-[calc(50%-2.5rem)] ml-auto sm:ml-0 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-200">
+                <div className="w-[calc(100%-3.5rem)] sm:w-[calc(50%-2.5rem)] ml-auto sm:ml-0 p-6 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-200 backdrop-blur-sm">
                   
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-400">

@@ -5,11 +5,21 @@ import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Soft ambient background accent */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-sky-400/10 dark:bg-sky-500/10 blur-[100px] rounded-full pointer-events-none -z-10" />
+    <section id="hero" className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
+      {/* Background Pattern: Grid + Radial Fade */}
+      <div className="absolute inset-0 bg-grid-pattern mask-radial-fade pointer-events-none opacity-70 -z-10" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Soft Ambient Glow Orbs */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[320px] bg-sky-400/10 dark:bg-sky-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-10 w-[300px] h-[200px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        
+        {/* Subtle Decorative Lines / Accent Corner Crosshairs */}
+        <div className="hidden lg:block absolute -top-8 left-4 text-slate-300 dark:text-slate-800 text-xs font-mono select-none">
+          +-------------------+
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Text Column */}
@@ -20,7 +30,7 @@ export default function Hero() {
             className="lg:col-span-7 flex flex-col space-y-6"
           >
             {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 w-fit">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 w-fit backdrop-blur-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -48,11 +58,11 @@ export default function Hero() {
 
             {/* Quick Stat Badges */}
             <div className="flex flex-wrap gap-4 pt-1">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-xs font-medium text-slate-700 dark:text-slate-300">
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 backdrop-blur-sm shadow-sm">
                 <Briefcase className="w-4 h-4 text-sky-500" />
                 <span>Pengalaman {personalInfo.experienceYears}+ Tahun</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-xs font-medium text-slate-700 dark:text-slate-300">
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 backdrop-blur-sm shadow-sm">
                 <MapPin className="w-4 h-4 text-sky-500" />
                 <span>{personalInfo.location}</span>
               </div>
@@ -80,7 +90,7 @@ export default function Hero() {
             </div>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-4 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+            <div className="flex items-center gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hubungi:</span>
               <div className="flex items-center gap-3">
                 <a

@@ -34,7 +34,7 @@
   background: #334155;
 }
 
-/* Utility classes for clean glassmorphism and subtle elevation */
+/* Glassmorphism helpers */
 .glass-nav {
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
@@ -47,14 +47,41 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* Subtle Modern Background Patterns */
+
+/* 1. Grid Line Pattern */
+.bg-grid-pattern {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
 }
 
-.dark .glass-card {
-  background: rgba(18, 23, 35, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(30, 38, 56, 0.8);
+.dark .bg-grid-pattern {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(30, 41, 59, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+}
+
+/* 2. Dot Matrix Pattern */
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.3) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(rgba(51, 65, 85, 0.45) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Mask fade out at edges so patterns blend seamlessly */
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+.mask-linear-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
 }
