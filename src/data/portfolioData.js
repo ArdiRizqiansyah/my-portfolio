@@ -88,6 +88,66 @@ export const experiences = [
 
 export const projects = [
   {
+    id: 21,
+    title: "TNYI PCS (HRIS, Attendance & Payroll)",
+    category: "Web Application",
+    image: "/projects/pcs_tnyi.png",
+    technologies: ["Laravel", "PostgreSQL", "Tailwind CSS", "Alpine.js"],
+    link: "https://pcs.tnyi.co.id/",
+    featured: true,
+    description: "Platform HRIS terintegrasi (People, Culture, Strategy) dengan basis data PostgreSQL untuk pengelolaan absensi GPS & verifikasi wajah, payroll & slip gaji, database karyawan, cuti/reimbursement, serta pelacakan target OKR/KPI dalam satu dashboard."
+  },
+  {
+    id: 20,
+    title: "LMS Spinotek (E-Course & Learning Platform)",
+    category: "Web Application",
+    image: "/projects/lms_spinotek.png",
+    technologies: ["Laravel", "Alpine.js", "Bootstrap", "Payment Gateway"],
+    link: "https://lms.spinotek.com/",
+    featured: true,
+    description: "Platform Learning Management System (LMS) untuk pembelajaran dan pengembangan kompetensi melalui e-course video, e-book digital, webinar & workshop, serta manajemen event pelatihan dengan keranjang belanja dan pendaftaran terintegrasi."
+  },
+  {
+    id: 19,
+    title: "GreenVille D'Ammira Regency (Property Portal)",
+    category: "Web Profile",
+    image: "/projects/greenville.png",
+    technologies: ["Laravel", "Livewire", "Tailwind CSS", "Leaflet.js"],
+    link: "https://greenville.id/",
+    featured: true,
+    description: "Portal properti dan pemasaran kawasan perumahan GreenVille D'Ammira Regency di Indramayu. Dilengkapi katalog tipe rumah, peta lokasi interaktif Leaflet.js, master plan & status ketersediaan kavling real-time, video tour, dan e-brochure."
+  },
+  {
+    id: 18,
+    title: "SpinoPay (iPaymu Payment Gateway Hub)",
+    category: "Web Application",
+    image: "/projects/spinopay.png",
+    technologies: ["Laravel", "Payment Gateway", "RESTful API", "Tailwind CSS"],
+    link: "https://pay.spinotek.com/",
+    featured: true,
+    description: "Hub payment gateway terpusat berbasis Laravel untuk integrasi iPaymu di ekosistem aplikasi internal Spinotek. Mendukung manajemen channel & biaya admin, idempotency order anti-duplikasi, webhook HMAC-SHA256 dengan retry antrean, serta checkout kustom."
+  },
+  {
+    id: 17,
+    title: "TNYI CAPS (Culture Activation & Performance System)",
+    category: "Web Application",
+    image: "/projects/caps_tnyi.png",
+    technologies: ["Laravel", "Tailwind CSS", "Alpine.js", "RESTful API"],
+    link: "https://caps.tnyi.co.id/",
+    featured: true,
+    description: "Platform manajemen kinerja dan aktivasi budaya organisasi berbasis web untuk menyelaraskan KPI (Balanced Scorecard), KBI, proses perubahan bulanan, alur persetujuan bertingkat, serta leaderboard rekognisi secara real-time."
+  },
+  {
+    id: 16,
+    title: "Spinotek (Software House & AI Solutions)",
+    category: "Web Profile",
+    image: "/projects/spinotek.png",
+    technologies: ["Laravel", "Tailwind CSS", "JavaScript"],
+    link: "https://spinotek.com/",
+    featured: true,
+    description: "Website profil perusahaan dan layanan Spinotek (PT Spektrum Inovasi Teknologi) yang menampilkan jasa pembuatan website, aplikasi mobile, solusi AI, portofolio klien, serta fitur konsultasi dan penjadwalan meeting."
+  },
+  {
     id: 15,
     title: "MiniKasir (UMKM POS & Struk Digital)",
     category: "Web Application",

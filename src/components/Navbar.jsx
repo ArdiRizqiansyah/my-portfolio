@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Code2, Sparkles } from 'lucide-react';
+import { Sun, Moon, Menu, X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 const navLinks = [
@@ -65,9 +65,11 @@ export default function Navbar({ darkMode, setDarkMode }) {
           href="#hero"
           className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white group"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
-            <Code2 className="w-5 h-5" />
-          </div>
+          <img
+            src="/favicon.svg"
+            alt="Ardi.dev Logo"
+            className="w-10 h-10 rounded-xl shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform"
+          />
           <span className="flex items-center gap-1">
             Ardi<span className="text-sky-600 dark:text-sky-400">.dev</span>
             <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
